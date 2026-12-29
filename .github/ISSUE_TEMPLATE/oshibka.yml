@@ -1,0 +1,37 @@
+name: Нашёл ошибку в автобусе
+description: Деталь не той формы, не на своём месте, лишняя или пропущена
+title: "Ошибка: "
+labels: ["ошибка в модели"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! Модель построил искусственный интеллект, ошибок в ней наверняка много. Заполните, что знаете, остальное можно пропустить.
+  - type: input
+    id: part
+    attributes:
+      label: Какая деталь
+      description: Номер виден в просмотре по щелчку на детали, например 24.012. Можно просто название.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Что не так
+      description: Можно приложить снимок экрана.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: Как на самом деле
+      description: Размеры, расположение, форма. Лучше всего с фотографией настоящей машины.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Откуда знаете
+      options:
+        - Видел или ремонтировал такой автобус
+        - Есть фотография
+        - Есть чертёж или руководство
+        - Просто выглядит странно
