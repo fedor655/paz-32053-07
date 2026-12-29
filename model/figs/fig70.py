@@ -102,7 +102,7 @@ for t in FS:
 riv=fast.rivet(3.3,13,'flat',grip=5.3)
 def panel(cs,k):
     """лист обивки 3 мм с отверстиями под саморезы, заклёпки, болты и вырезами под кронштейны сидений"""
-    c=cs-CrossSection.batch_boolean([circ2(d,(x,y),10 if d<6 else 18) for x,y,d in HO[k]+[(x,y,4.3) for x,y in SC[k]]+[(x,y,3.5) for x,y in RV[k]]]+[poly2(q) for q in CUT[k]],OpType.Add); return Part(W_(ext(c,TL,-D1),.3),'panel_int')
+    c=cs-CrossSection.batch_boolean([circ2(d,(x,y),10 if d<6 else 18) for x,y,d in HO[k]+[(x,y,4.3) for x,y in SC[k]]+[(x,y,3.5) for x,y in RV[k]]]+[poly2(q) for q in CUT[k]],OpType.Add); return Part(W_(ext(c,TL,-D1),.3),'panel_hdf')      # лист обшивки 3 мм — ДВП с покрытием, а не сталь: стальной весил бы 128 кг вместо 15
 for k,row,cs,sd in(('P8',14,P8,1),('P15',26,P15,1),('P4',5,P4,-1),('P1',1,P1,-1)):
     with F.sub(LF(sd)):
         F.add(row,panel(cs,k)); F.add(24,s18,[S(x,y,D1+.03) for x,y in SC[k]],ex=(0,95 if sd>0 else 60,-60)); F.add(25,riv,[S(x,y,D1+.03) for x,y in RV[k]],ex=(0,0,-110))
