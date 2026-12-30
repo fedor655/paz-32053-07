@@ -129,7 +129,7 @@ def housing3(hollow=True):
     co2=core.offset(4)      # рёбра начинаются в толще стенки, не выступая в полость
     pl=lambda z,y1,x1,t=10: sdiff(sprism([(76,YW[0]+1),(76,y1),(94,y1),(x1,106),(x1,90)],t,z-t/2,2),co2)
     A+=[pl(76,196,182),pl(11,206,196),pl(-76,200,186),sbox(20,9,150,2.5,at=(80,158,0),a='lcc'),scyl(46,30,70,3).mv(101,160)]
-    A+=[sy(50,YW[0]-3,135,*THR,r=3),sy(42,YW[0]-12,YW[0]+2,*THR),sdiff(sbox(74,14,9,2.5,at=(188,81,11),a='llc'),co2),sdiff(sprism([(262,ZP+60),(262,ZP+97),(222,ZP+97),(176,ZP+72)],17,-8.5,3).tf(PLANES['xz']),co2),sbox(38,17,50,3.5,at=(80,16.5,202),a='lcc'),sdiff(sy(46,-66,-112,196,-8,r=3),co2)]
+    A+=[sy(50,YW[0]-3,135,*THR,r=3),sy(42,YW[0]-12,YW[0]+2,*THR),sdiff(sbox(74,14,9,2.5,at=(188,81,11),a='llc'),co2),sdiff(sprism([(262,ZP+60),(262,ZP+97),(222,ZP+97),(176,ZP+72)],17,-8.5,3).tf(PLANES['xz']),co2),sdiff(sbox(38,17,50,3.5,at=(80,16.5,202),a='lcc'),co2),sdiff(sy(46,-66,-112,196,-8,r=3),co2)]
     return sunion(sinter(sunion(o,*IN,k=5),sunion(out,half(72,1))),*A,k=5)      # галтели внутренних опор не выступают на наружную поверхность
 ST=[frame((XR2,*pol(RST,a)[:2]),(1,0,0),(0,0,1)) for a in ANG]; Tt=frame((THR[0],135,THR[1]),(0,1,0),(0,0,1)); Tpl=frame((196,-112.05,-8),(0,-1,0),(0,0,1)); XZ4=[(s,z) for s in(1,-1) for z in(ZC,-ZC)]
 hs=housing3().face(frame((XH,0,ZP),(1,0,0)),214).face(frame((0,0,0),(-1,0,0))).cut(tf(tube(480,385,30,n=96),frame((XR,0,0),(-1,0,0))))          # привалочные плоскости; центрирующий поясок Ø385
